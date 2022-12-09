@@ -129,6 +129,8 @@ The trimming parameters I gave can be broken down as follows.
 * Sliding window searches with a window of 13 through the sequence, and if there's sequence that is below an average quality score of 28 in this window, it gets dropped. I spent a lot of iterations finding a happy compromise between quality of sequence and amount of sequence discarded with this parameter.
 * Minimum length for surviving sequences was set at 73 bases.
 
+According to the stats from trimmomatic, the average paired survival rate was 84.8%, averaging 29.9 million reads per sample.
+
 # FASTQC AGAIN
 We should look at how our trim results came out before we go forward with mapping them. This is basically identical to the first FastQC step in terms of code, with the exception that I'm pathing to the trimmed files instead of the raw stuff.
 
