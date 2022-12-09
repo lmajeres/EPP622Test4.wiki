@@ -49,10 +49,10 @@ Coming back 6 hours later, and we have our fastqc's! Yeah! But... I don't want t
 Thankfully, I have multiqc, which can make a summary html that shows everything.
 
 Multiqc is installed with the conda environment. I don't really feel like explaining this (it's in their documentation), especially since I only had to do this once, so... I'm just gonna show how I use it on a normal basis.<br>
-`conda activate py3.7`
+`conda activate py3.7`<br>
 `multiqc --interactive .`
 
-So now I have a multiqc report! I can log off and download it using
+So now I have a multiqc report! I can log off and download it using<br>
 `scp lmajeres@login.isaac.utk.edu:/path/to/my/project/LCORLNovaseq/1_fastqc/multiqc_report.html .`
 
 I'll pull out the important things I used to decide my trimming parameters.<br>
@@ -76,6 +76,26 @@ Ok... This is gonna be the biggest problem. Looks like my libraries came out rea
 Before trimming, I thought it best to merge the lanes. Since trimmomatic would be handling my files as paired-ends, I thought it would be best to give it all the reads for a sample at once, if that makes sense. It also would reduce my file clutter, now that I knew from my fastqc that it wasn't like the lanes came out different and would need to be handled differently.<br>
 So, in the merged_raw directory, I ran...
 
+    #!/bin/bash
+    #SBATCH -J merge
+    #SBATCH --nodes=1
+    #SBATCH --ntasks=48
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p condo-ut-genomics
+    #SBATCH -q genomics
+    #SBATCH -t 04:00:00
+
+    for file in ../raw_data/*L001_R1_001.fastq.gz
+    do
+    ID=$( basename $file | sed 's/_L001_R1_001.fastq.gz//g')
+    echo $ID
+    cat ../raw_data/$ID'_L001_R1_001.fastq'.gz ../raw_data/$ID'_L002_R1_001.fastq'.gz > $ID'_merged_R1.fastq'.gz
+    cat ../raw_data/$ID'_L001_R2_001.fastq'.gz ../raw_data/$ID'_L002_R2_001.fastq'.gz > $ID'_merged_R2.fastq'.gz
+
+    done
+
+Basically this just takes the contents of the files for the same sample on different lanes and spits the contents of both into a new file to merge the lanes. I have to do two separate lines to keep the forward and reverse reads separate. We don't want to merge those! Just the lanes.<br>
+This isn't the biggest thing to ask of ISAAC. It's a lot of files, with a lot of content, but it doesn't take 4 hours. I could probably set it to 2 or perhaps even 1 and it'd be ok.
 
 # TRIMMING
 My samples were trimmed with trimmomatic. I learned a lot about how it worked from working with my data. I went through a lot of iterations to decide the final parameters to spare as much of my data as possible while ensuring I got rid of the adapter content and had satisfactory quality. I'll spare you the details, but here's the final code I ran.
@@ -101,4 +121,11 @@ My samples were trimmed with trimmomatic. I learned a lot about how it worked fr
 
 Notice that this received a lot more tasks, and a lot more time. It doesn't use the full 48 hours, but it does take a long while to run.<br>
 Trimmomatic received 6 threads (any more than that and sometimes ISAAC would just kill it).<br>
-The summary option gives a nice stats summary
+The summary option gives a nice stats summary of what % of reads survived, paired or unpaired.<br>
+Trimmomatic can run in paired mode, so by giving it a forward and reverse read, and giving it a base output name, it can put its outputs as forward and reverse, paired and unpaired (1P, 2P, 1U, 2U).<br>
+The trimming parameters I gave can be broken down as follows.
+* IlluminaClip will remove adapters based on a fasta with sequences I gave it. The numbers following are parameters for how it looks for the adapters, and how much needs to be aligned for it to accept it as a match. 2:30:10 is the parameter I see most commonly, but my testing found I still had surviving adapter contamination near the very end. Switching to 2:30:7, decreasing the simple clip threshold, made a negligible difference in reads discarded, while eliminating this contamination.
+* Headcrop hard clips the first two bases. Based on my first sequence quality histogram, the first couple bases had noticeably lower quality than the rest. Additionally, the first several bases tend to have a sequence bias, perhaps due to being RNA-seq data but I do think it may have something to do with the library prep kit as well. I could also have done head to only clip based on quality, but I don't think this was too harsh.
+* Sliding window searches with a window of 13 through the sequence, and if there's sequence that is below an average quality score of 28 in this window, it gets dropped. I spent a lot of iterations finding a happy compromise between quality of sequence and amount of sequence discarded with this parameter.
+* Minimum length for surviving sequences was set at 73 bases.
+
