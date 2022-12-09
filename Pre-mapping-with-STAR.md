@@ -129,3 +129,29 @@ The trimming parameters I gave can be broken down as follows.
 * Sliding window searches with a window of 13 through the sequence, and if there's sequence that is below an average quality score of 28 in this window, it gets dropped. I spent a lot of iterations finding a happy compromise between quality of sequence and amount of sequence discarded with this parameter.
 * Minimum length for surviving sequences was set at 73 bases.
 
+# FASTQC AGAIN
+We should look at how our trim results came out before we go forward with mapping them. This is basically identical to the first FastQC step in terms of code, with the exception that I'm pathing to the trimmed files instead of the raw stuff.
+
+    #!/bin/bash
+    #SBATCH -J fastqc
+    #SBATCH --nodes=1
+    #SBATCH --ntasks=12
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p condo-ut-genomics
+    #SBATCH -q genomics
+    #SBATCH -t 04:00:00
+
+    module load fastqc
+
+    fastqc -t 6 -o . ../2_trim/*.fastq.gz
+
+Multiqc again as well.
+
+![image](https://user-images.githubusercontent.com/106170740/206600025-b8d38277-5ed7-419c-89da-fadbe0532e23.png)<br>
+![image](https://user-images.githubusercontent.com/106170740/206600088-79304a4e-7a48-4c82-8333-7d8254a05abc.png)<br>
+Quality looks great! Adapters were removed too (less than 0.1% adapter content detected in any sample). But...
+
+![image](https://user-images.githubusercontent.com/106170740/206600303-b0123d90-13ca-42fa-b3ee-7fa505fd8365.png)<br>
+The length has some wonkiness now. We can see the samples that didn't need to get trimmed, then a lot of length variation among those short libraries that had their adapters removed. It's unfortunate so many of my libraries came out so short, but I don't think it's world ending.
+
+With this done, we can move on to mapping with STAR and giving salmon a try!
