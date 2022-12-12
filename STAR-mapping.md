@@ -69,4 +69,5 @@ To explain in a bit more detail...
 # RESULTS
 
 I'm not putting the entire table on this wiki because I don't want to torture you. Here's a download.
+
 [STAR Map rates.xlsx](https://github.com/lmajeres/EPP622Test4/files/10211955/STAR.Map.rates.xlsx)
