@@ -2,7 +2,7 @@ Once I had my fastq's trimmed to a state I was happy with, I was good to start u
 
 # INDEXING
 
-Before I dive right in, I need to build an index. This was the command I used to do that.
+Before I dive right in, I need to build an index. This is the command I used to do that.
 
     #!/bin/bash
     #SBATCH -J starindex
@@ -68,3 +68,5 @@ To explain in a bit more detail...
 
 # RESULTS
 
+I'm not putting the entire table on this wiki because I don't want to torture you. Here's a download.
+[STAR Map rates.xlsx](https://github.com/lmajeres/EPP622Test4/files/10211955/STAR.Map.rates.xlsx)
