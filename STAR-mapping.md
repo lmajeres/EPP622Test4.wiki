@@ -52,7 +52,7 @@ My reads were mapped using this command.
     --readFilesCommand zcat \
     --outFileNamePrefix ./$ID. \
     --outSAMtype BAM SortedByCoordinate \
-    --outReadsUnmapped Fastx
+    --quantMode GeneCounts
     done
 
 To explain in a bit more detail...
@@ -64,10 +64,6 @@ To explain in a bit more detail...
 * readFilesCommand lets STAR know that the files are gunzipped so it can handle them appropriately.
 * outFileNamePrefix gives a consistent name to all the output files STAR spits out for that sample.
 * outSAMtype lets me specify how I want my output. In this case, I want it as a BAM (because my files are ginormous) and sorted by coordinate so it's easier for downstream analysis, as some software prefers that output type.
-* Lastly, outReadsUnmapped gives me a fastq of the reads that didn't get mapped. It's not as important for my final run, but when working out the best options to use, it was very helpful to see what STAR was discarding for diagnostic purposes.
+* QuantMode tells STAR to give a list of counts of reads mapped in each gene, which is needed for our comparison with Salmon for this test.
 
-# RESULTS
-
-I'm not putting the entire table on this wiki because I don't want to torture you. Here's a download.
-
-[STAR Map rates.xlsx](https://github.com/lmajeres/EPP622Test4/files/10211955/STAR.Map.rates.xlsx)
+* Lastly, though I didn't use it for this run, `--outReadsUnmapped Fastx` is a very useful option. It gives me a fastq of the reads that didn't get mapped. It's not as important for my final run, but when working out the best options to use, it was very helpful to see what STAR was discarding for diagnostic purposes.
