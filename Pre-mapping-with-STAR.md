@@ -5,6 +5,7 @@ Before I begin, here's what my basic directory structure looks like:
                 |_2_trim
                 |_3_trimmedfastqc
                 |_4_star
+                |_5_salmon
                 |_merged_raw
                 |_raw_data
 
