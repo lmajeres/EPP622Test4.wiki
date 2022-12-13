@@ -1,6 +1,6 @@
 I'll be mapping my RNASeq data for this project, so before we dive in, this is what my data looks like.
 
-These are paired-end libraries of bovine muscle tissue RNA. There are 93 samples in total, taken from animals from three previous studies at University of Illinois, with each cohort having a different breed of sire and different conditions, as these animals were raised in different years. Our interest is in how expression of LCORL (in quantity and quality [i.e., different isoform transcripts]), affects lean growth.
+These are stranded, paired-end libraries of bovine muscle tissue RNA. There are 93 samples in total, taken from animals from three previous studies at University of Illinois, with each cohort having a different breed of sire and different conditions, as these animals were raised in different years. Our interest is in how expression of LCORL (in quantity and quality [i.e., different isoform transcripts]), affects lean growth.
 To try to balance our data, we previously performed qPCR to quantify relative LCORL expression between samples, and selected the highest and lowest expressors from each cohort.
 
 Three libraries had to be removed from the final sequencing run due to issues with library quality/quantity.
