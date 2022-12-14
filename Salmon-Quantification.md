@@ -10,7 +10,9 @@ To start, I need to concatenate the genome to the end of the transcriptome.
 
 Now I need to make the decoys.txt file by getting the names for each of the chromosomes, using...
 
-    grep '^>' GCF_002263795.2_ARS-UCD1.3_genomic.fna  | sed 's/>//' > decoys.txt
+    grep '^>' GCF_002263795.2_ARS-UCD1.3_genomic.fna  | sed 's/>//' | cut -d " " -f1 decoys.txt > decoy.txt
+
+Needed the extra step with cut because the chromosome names were listed, followed by a space with a bunch of description, which made salmon angry.
 
 The ISAAC command I'll use to generate the index is
 
