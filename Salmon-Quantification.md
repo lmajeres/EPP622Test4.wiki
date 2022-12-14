@@ -60,7 +60,7 @@ boy I hope this works!
      -1 ../2_trim/$ID'_mergedtrimmed_1P.fastq.gz' \
      -2 ../2_trim/$ID'_mergedtrimmed_2P.fastq.gz' \
      --validateMappings \
-     -o $ID_quant \
+     -o $ID'_quant' \
      --threads 8
 
      done
